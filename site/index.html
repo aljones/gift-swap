@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gift Swap</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1 id="title-heading">Gift Swap</h1>
+    <p id="intro" class="intro">Add everyone's name and draw a random gift
+      exchange. Separate groups with a blank line. Group members will not be
+      assigned someone from the same group.</p>
+
+    <form id="draw-form">
+      <div id="inputs">
+        <div class="fields">
+          <div class="field field-title">
+            <label for="title">Title</label>
+            <input id="title" type="text" spellcheck="false"
+              autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="gifts">Gifts per person</label>
+            <input id="gifts" type="number" min="1" value="1">
+          </div>
+        </div>
+
+        <label for="names">Names (one per line)</label>
+        <textarea id="names" rows="18" spellcheck="false"
+          placeholder="One name per line.&#10;&#10;A blank line between names starts a new group."></textarea>
+      </div>
+
+      <p id="error" class="error" role="alert" hidden></p>
+    </form>
+
+    <section id="results" hidden aria-live="polite">
+      <ol id="assignments"></ol>
+    </section>
+
+    <div class="row actions">
+      <button id="draw" type="submit" form="draw-form">Draw</button>
+      <button id="clear" type="button" hidden>Clear results</button>
+      <button id="share" type="button">Share link</button>
+      <button id="print" type="button" hidden>Print</button>
+    </div>
+
+    <div id="share-box" hidden>
+      <label for="share-url">Share link (input and draw included)</label>
+      <input id="share-url" type="text" readonly spellcheck="false"
+        autocomplete="off">
+      <p id="share-msg" class="muted">Anyone with this link sees exactly what
+        is on this page.</p>
+    </div>
+
+    <footer class="about">
+      <h2>About</h2>
+      <p>Your information stays in your browser. It is only sent where you
+        send the share link.</p>
+      <p>A share link carries the names, the number of gifts and the draw
+        itself, so anyone you send it to sees exactly what is on this page.</p>
+    </footer>
+  </main>
+</body>
+</html>

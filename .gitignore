@@ -1,0 +1,3 @@
+# Local-only artifacts; nothing here should be committed.
+*.log
+.DS_Store
